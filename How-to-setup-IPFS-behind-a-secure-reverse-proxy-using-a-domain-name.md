@@ -179,7 +179,16 @@ Published to QmYWWepdwC4rQm1qCvims4YC4iBKfptuEtJSGpQ4ptmXvy: /ipfs/QmTBeoRbhksH5
 dnslink=/ipfs/QmTBeoRbhksH5pbmwywsYba5ZmzcnHvK3UBZQZHEZpLeXM
 ```
 
-3. Whenever you update your website you mush republish it to bind the IPNS has to the new `site` hash.
+3. Whenever you update your website you must republish it to bind the IPNS hash to the new `site` hash.
+
+## Common IPFS commands
+
+| Command  | Description  |
+|---|---|
+| ipfs init  | Initializes a new IPFS server node.  |
+| ipfs daemon > ipfs.log &  | Start the IPFS daemon in the background and output to the log file.  |
+| ipfs add -r site  | Recursively add a directory (and all of its contents) to IPFS.  |
+| ipfs name publish <hash> | Map the directory (or file) hash to the Nodes CID.|
 
 
 ## Sources
