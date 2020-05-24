@@ -164,3 +164,8 @@ crontab -e
 4. Add a `TXT/SPF` record for `_dnslink` with the value of `dnslink=/ipfs/QmTBeoRbhksH5pbmwywsYba5ZmzcnHvK3UBZQZHEZpLeXM` where the hash is the `site` directory.
 
 5. Allow some time for the DNS changes to propogate then navigate to your web domain and you should see the `site` directory structure on the webpage.
+
+## Sources
+
+- [Host Your Site Under Your Domain on IPFS](https://gist.github.com/claus/1287f47b5fbaaea338ac8a04d02bf258)
+- [https://dnslink.io/](https://dnslink.io/)
