@@ -165,6 +165,23 @@ crontab -e
 
 5. Allow some time for the DNS changes to propogate then navigate to your web domain and you should see the `site` directory structure on the webpage.
 
+## Use IPNS to map changes to your website
+
+1. Publish your website
+
+```
+ipfs name publish QmTBeoRbhksH5pbmwywsYba5ZmzcnHvK3UBZQZHEZpLeXM
+Published to QmYWWepdwC4rQm1qCvims4YC4iBKfptuEtJSGpQ4ptmXvy: /ipfs/QmTBeoRbhksH5pbmwywsYba5ZmzcnHvK3UBZQZHEZpLeXM
+```
+2. Modify the `_dnslink` record for your domain so it is using the IPNS hash that is mapped to the `site` hash.
+
+```
+dnslink=/ipfs/QmTBeoRbhksH5pbmwywsYba5ZmzcnHvK3UBZQZHEZpLeXM
+```
+
+3. Whenever you update your website you mush republish it to bind the IPNS has to the new `site` hash.
+
+
 ## Sources
 
 - [Host Your Site Under Your Domain on IPFS](https://gist.github.com/claus/1287f47b5fbaaea338ac8a04d02bf258)
