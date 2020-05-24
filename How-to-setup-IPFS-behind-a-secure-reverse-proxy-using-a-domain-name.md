@@ -181,6 +181,66 @@ dnslink=/ipfs/QmTBeoRbhksH5pbmwywsYba5ZmzcnHvK3UBZQZHEZpLeXM
 
 3. Whenever you update your website you must republish it to bind the IPNS hash to the new `site` hash.
 
+## Run IPFS with Systemd
+
+1. Create the Systemd configuration file.
+
+```
+sudo nano /etc/systemd/system/ipfs.service
+```
+
+2. Paste the following contents:
+
+```
+[Unit]
+Description=IPFS Daemon
+
+[Service]
+ExecStart=/usr/local/bin/ipfs daemon
+User=chris
+Restart=always
+LimitNOFILE=10240
+
+[Install]
+WantedBy=multi-user.target
+```
+
+3. Refresh Systemd
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable ipfs
+sudo systemctl start ipfs
+```
+
+4. Start IPFS
+
+```
+sudo systemctl start ipfs
+```
+
+5. Verify that IPFS started successfully
+
+```
+systemctl status ipfs
+```
+
+### Notes on systemd
+
+```
+    See high-level information on how the IPFS daemon is doing:
+    $ systemctl status ipfs
+    Stop the daemon:
+    $ systemctl stop ipfs
+    Start the daemon:
+    $ systemctl start ipfs
+    See all logs from the daemon:
+    $ journalctl -u ipfs
+    See only most recent logs, and show new logs as they’re written:
+    $ journalctl -f -u ipfs
+```
+
+
 ## Common IPFS commands
 
 | Command  | Description  |
